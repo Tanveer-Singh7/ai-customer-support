@@ -18,7 +18,9 @@ The support team reviews eligibility and provides the applicable return instruct
 Do not promise a refund or confirm return approval before the request has been reviewed.
 
 ## Warranty Coverage
-
+Warranty coverage for NS-B3 and NF-AC1 is not specified
+in the current documentation. Do not assume either product
+is covered. Escalate requests for warranty confirmation.
 Northpeak Living provides the following limited product warranties:
 
 **Outdoor equipment**

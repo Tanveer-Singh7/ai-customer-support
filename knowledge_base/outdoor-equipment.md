@@ -40,7 +40,9 @@ Customers can find the model code on the product label or packaging. Always conf
 Loads should be distributed evenly. Customers should not stand or sit on the table.
 
 ## Package Contents and Replacement Parts
-
+Detailed specifications, package contents, and replacement-part
+references for NF-AC1 are not currently documented.
+Escalate customer questions requiring this information.
 Each product includes the components listed below.
 
 **NF-CH1 and NF-CH2**

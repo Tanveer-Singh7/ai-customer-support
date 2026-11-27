@@ -10,8 +10,12 @@ class Settings(BaseSettings):
     google_client_secret: str
     google_refresh_token: str
     database_url: str
-    classifier_model: str = "anthropic:claude-haiku-5-5"
-    agent_model: str = "anthropic:claude-sonnet-5-5"
+    llm_provider: str = "groq"
+    classifier_model: str = "groq:openai/gpt-oss-20b"
+    agent_model: str = "groq:openai/gpt-oss-20b"
+    # agent_model: str = "groq:openai/gpt-oss-120b"
+    groq_api_key: str
+    gemini_api_key: str | None = None
     poll_interval_seconds: int = 60
     dashboard_username: str = "admin"
     dashboard_password: str = ""

@@ -17,3 +17,7 @@ wheels/
 credentials.json
 node_modules/
 dashboard/dist/
+
+issues/
+
+/evals
