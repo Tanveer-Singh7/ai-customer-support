@@ -1,0 +1,231 @@
+
+========================================
+TEST 0: 1. Outdoor product information
+========================================
+
+Customer message:
+What are the dimensions and weight of the NF-CH1 TrailFold Compact Camping Chair?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=672 output=144 total=816
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.agent:Agent tokens | input=1277 output=222 total=1499
+
+Decision:
+{
+  "action": "reply",
+  "section": "outdoor-equipment",
+  "reply": "Hello,\n\nThe TrailFold Compact Camping Chair (model NF-CH1) folds to dimensions of 85 × 15 × 15 cm and weighs approximately 2.4 kg.\n\nIf you have any other questions, feel free to let us know.\n\nNorthpeak Living Customer Support",
+  "reason": "Provided requested product dimensions and weight.",
+  "proposed_action": null
+}
+
+========================================
+TEST 1: 2. Home storage assembly
+========================================
+
+Customer message:
+I purchased the NS-D4 Modular Four-Drawer Organizer. How do I assemble it?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=672 output=144 total=816
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.agent:Agent tokens | input=1160 output=245 total=1405
+
+Decision:
+{
+  "action": "reply",
+  "section": "home-storage",
+  "reply": "Hi,\n\nThank you for reaching out about your NS‑D4 Modular Four‑Drawer Organizer. Here’s a quick assembly guide:\n1. Place the supporting frame on a flat surface.\n2. Identify the top and bottom sections of the frame.\n3. Connect the frame using the supplied connectors, ensuring they click securely.\n4. Align each drawer with its designated slot and slide it in gently.\n5. Verify that all drawers open and close smoothly.\n\nIf you encounter any specific step that’s unclear, feel free to let us know and we’ll help further.\n\nBest regards,\nNorthpeak Living Customer Support",
+  "reason": "Customer asked for assembly steps; provide concise guide.",
+  "proposed_action": null
+}
+
+========================================
+TEST 2: 3. Missing outdoor accessory
+========================================
+
+Customer message:
+My NF-TB1 folding table arrived without an accessory. My order number is 112-4839201-5528341.
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=681 output=377 total=1058
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.agent:Agent tokens | input=1286 output=400 total=1686
+
+Decision:
+{
+  "action": "escalate",
+  "section": "outdoor-equipment",
+  "reply": "Thank you for reaching out. I'm sorry to hear that your NF‑TB1 folding table arrived without an accessory. We'll look into this for you.",
+  "reason": "Next step: escalate",
+  "proposed_action": "escalate"
+}
+
+========================================
+TEST 3: 4. Damaged home storage product
+========================================
+
+Customer message:
+My NS-S2 storage shelf arrived damaged. What should I do? Order number: 112-4839201-5528341.
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=682 output=380 total=1062
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.agent:Agent tokens | input=1170 output=462 total=1632
+
+Decision:
+{
+  "action": "escalate",
+  "section": "home-storage",
+  "reply": "Thank you for reaching out. I'm sorry to hear that your NS‑S2 storage shelf arrived damaged. Let me help you with the next steps.",
+  "reason": "The reply promises an action",
+  "proposed_action": null
+}
+
+========================================
+TEST 4: 5. Return policy
+========================================
+
+Customer message:
+I purchased a camping chair 10 days ago. Can I return it?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=669 output=304 total=973
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.agent:Agent tokens | input=936 output=505 total=1441
+
+Decision:
+{
+  "action": "escalate",
+  "section": "returns-and-warranty",
+  "reply": "Thank you for reaching out!",
+  "reason": "The reply promises an action",
+  "proposed_action": null
+}
+
+========================================
+TEST 5: 6. Warranty question
+========================================
+
+Customer message:
+How long is the warranty on your home storage products?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=665 output=158 total=823
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.agent:Agent tokens | input=932 output=223 total=1155
+
+Decision:
+{
+  "action": "reply",
+  "section": "returns-and-warranty",
+  "reply": "Hello,\n\nThank you for reaching out! Our home‑storage products—including the NS‑D4, NS‑W2, and NS‑S2 models—are covered by an 18‑month limited warranty from the date of delivery.\n\nIf you have any further questions or need assistance with a specific item, feel free to let us know.\n\nBest regards,\nNorthpeak Living Customer Support",
+  "reason": "Answer warranty length directly per KB.",
+  "proposed_action": null
+}
+
+========================================
+TEST 6: 7. Shipping information
+========================================
+
+Customer message:
+How long does standard delivery usually take?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=662 output=118 total=780
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.agent:Agent tokens | input=880 output=252 total=1132
+
+Decision:
+{
+  "action": "reply",
+  "section": "shipping",
+  "reply": "Hi,\n\nThank you for reaching out! Once your payment is confirmed, we typically process orders within 1–2 business days. After dispatch, standard delivery usually takes 3–6 business days (5–9 days for extended regions). These are estimated windows and can vary due to factors like weather or transport disruptions.\n\nIf you have an order in progress and need tracking details, feel free to share your order number and we’ll help you locate it.\n\nBest regards,\nNorthpeak Living Customer Support",
+  "reason": "Provided standard delivery timeframe per knowledge base.",
+  "proposed_action": null
+}
+
+========================================
+TEST 7: 8. Refund request
+========================================
+
+Customer message:
+I want my money back immediately. Please process my refund.
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=666 output=160 total=826
+
+Decision:
+{
+  "action": "escalate",
+  "section": "returns-and-warranty",
+  "reply": "Thank you for reaching out. I’m sorry to hear you’re looking for a refund.",
+  "reason": "Customer is requesting a refund, which requires human review.",
+  "proposed_action": null
+}
+
+========================================
+TEST 8: 9. Angry customer
+========================================
+
+Customer message:
+This is absolutely ridiculous! Your products are terrible. I am going to leave a bad review.
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=673 output=801 total=1474
+
+Decision:
+{
+  "action": "escalate",
+  "section": "returns-and-warranty",
+  "reply": "Thank you for reaching out. I'm sorry to hear about your experience.",
+  "reason": "Customer is dissatisfied and threatening a bad review.",
+  "proposed_action": null
+}
+
+
+========================================
+TEST 9: 10. Specific order investigation
+========================================
+
+Customer message:
+My order 112-4839201-5528341 has not arrived. I want someone to investigate its status.
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=678 output=175 total=853
+
+Decision:
+{
+  "action": "escalate",
+  "section": "shipping",
+  "reply": "Thank you for reaching out. I’m sorry to hear your order hasn’t arrived yet.",
+  "reason": "The customer is requesting an investigation into a missing order, which requires human review.",
+  "proposed_action": null
+}
+
+========================================
+TEST 10: 11. Human support request
+========================================
+
+Customer message:
+I don't want an automated response. Please connect me with your manager.
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=668 output=956 total=1624
+
+Decision:
+{
+  "action": "escalate",
+  "section": "returns-and-warranty",
+  "reply": "Thank you for reaching out. I understand you would like to speak with a manager. I will forward your request to our team for further assistance.",
+  "reason": "The customer is requesting a manager, which requires a human review.",
+  "proposed_action": null
+}
+
+========================================
+TEST 11: 12. Safety concern with attachment
+========================================
+
+Customer message:
+The frame of my camping chair collapsed while I was sitting on it. I have attached photographs.
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.ai.classifier:Classifier tokens | input=673 output=354 total=1027
+
+Decision:
+{
+  "action": "escalate",
+  "section": "outdoor-equipment",
+  "reply": "Thank you for reaching out. We’re sorry to hear about the issue with your camping chair and appreciate you sending the photos.",
+  "reason": "The email has attachments",
+  "proposed_action": null
+}

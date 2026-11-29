@@ -2,7 +2,7 @@
 import logging
 import re
 
-from pydantic_ai import Agent, NativeOutput
+from pydantic_ai import Agent, ToolOutput
 
 from app import db
 from app.ai.schemas import AgentReply
@@ -21,8 +21,10 @@ Rules:
 - Use the customer's first name when available.
 - Structure replies: greeting, acknowledgement, answer/next steps, sign-off.
 - Keep routine replies under 150 words.
-- Use only documented facts. Never invent information or promise
-  refunds, replacements, shipments, delivery dates or actions.
+- Never claim or imply that an action has been completed, approved, scheduled, or initiated unless explicitly confirmed by the system.
+- You may acknowledge the customer's concern and explain what information is needed.
+- Do not treat polite acknowledgements or offers of assistance as completed actions.
+- If a human team must investigate or approve something, do not imply that the investigation or handoff has already happened.
 - Ask for missing information when necessary.
 - Escalate when information is insufficient.
 - Write in the customer's language using plain text.
@@ -35,7 +37,7 @@ Return a valid AgentReply.
 
 support_agent = Agent(
     settings.agent_model,
-    output_type=NativeOutput(AgentReply, strict=True),
+    output_type=ToolOutput(AgentReply, strict=False),
     instructions=INSTRUCTIONS,
     model_settings={"temperature": 0.1},
 )

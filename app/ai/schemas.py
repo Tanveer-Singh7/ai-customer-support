@@ -66,6 +66,7 @@ class AgentReply(StrictSchema):
     enough_information: bool
     promises_an_action: bool
     issue: Issue | None = Field(
+        default=None,
         description="Extracted product issue, or null if not applicable"
     )
 

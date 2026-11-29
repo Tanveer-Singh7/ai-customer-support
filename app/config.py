@@ -12,8 +12,8 @@ class Settings(BaseSettings):
     database_url: str
     llm_provider: str = "groq"
     classifier_model: str = "groq:openai/gpt-oss-20b"
-    agent_model: str = "groq:openai/gpt-oss-20b"
-    # agent_model: str = "groq:openai/gpt-oss-120b"
+    # agent_model: str = "groq:openai/gpt-oss-20b"
+    agent_model: str = "groq:openai/gpt-oss-120b"
     groq_api_key: str
     gemini_api_key: str | None = None
     poll_interval_seconds: int = 60

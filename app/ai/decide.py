@@ -40,9 +40,6 @@ def decide(thread: str, has_attachments: bool = False) -> Decision:
     if answer.action == "escalate":
         return escalate(answer.reasoning)
 
-    if not answer.enough_information:
-        return escalate("The knowledge base does not answer this")
-
     if answer.promises_an_action:
         return escalate("The reply promises an action")
 
@@ -51,10 +48,22 @@ def decide(thread: str, has_attachments: bool = False) -> Decision:
     if answer.issue:
         step = resolve_issue(answer.issue)
 
-        if step not in CUSTOMER_STEPS:
-            return escalate(f"Next step: {step}", proposed_action=step)
+        if step in CUSTOMER_STEPS:
+            return Decision(
+                action="reply",
+                section=classification.section,
+                reply=answer.reply,
+                reason=answer.reasoning,
+                proposed_action=step,
+            )
 
-        proposed_action = step
+        return escalate(
+            f"Next step: {step}",
+            proposed_action=step,
+        )
+
+    if not answer.enough_information:
+        return escalate("The knowledge base does not answer this")
 
     return Decision(
         action="reply",

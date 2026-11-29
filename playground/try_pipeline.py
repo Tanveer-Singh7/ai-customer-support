@@ -67,7 +67,7 @@ TEST_CASES = [
 
 
 def main():
-    for index, case in enumerate(TEST_CASES[10:11], start=10):
+    for index, case in enumerate(TEST_CASES[6:9], start=6):
         print("\n" + "=" * 40)
         print(f"TEST {index}: {case['name']}")
         print("=" * 40)
