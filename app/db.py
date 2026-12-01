@@ -93,3 +93,76 @@ def get_section(section: str) -> list[dict]:
             "select title, content from knowledge_base where section = %s order by id",
             (section,),
         ).fetchall()
+
+
+def list_events(limit: int = 100) -> list[dict]:
+    with connect() as conn:
+        return conn.execute(
+            """
+            SELECT id, gmail_message_id, status, attempts,
+                   error, result, created_at, processed_at
+            FROM events
+            ORDER BY created_at DESC
+            LIMIT %s
+            """,
+            (limit,),
+        ).fetchall()
+
+
+def list_tickets(limit: int = 100) -> list[dict]:
+    with connect() as conn:
+        return conn.execute(
+            """
+            SELECT id, gmail_thread_id, customer_email, subject,
+                   category, status, proposed_action,
+                   created_at, updated_at
+            FROM tickets
+            ORDER BY updated_at DESC
+            LIMIT %s
+            """,
+            (limit,),
+        ).fetchall()
+
+
+def list_messages(ticket_id: int) -> list[dict]:
+    with connect() as conn:
+        return conn.execute(
+            """
+            SELECT id, ticket_id, gmail_message_id, direction,
+                   from_address, body, created_at
+            FROM messages
+            WHERE ticket_id = %s
+            ORDER BY created_at ASC
+            """,
+            (ticket_id,),
+        ).fetchall()
+
+
+def list_knowledge_base() -> list[dict]:
+    with connect() as conn:
+        return conn.execute(
+            """
+            SELECT id, section, title, content, updated_at
+            FROM knowledge_base
+            ORDER BY section, id
+            """
+        ).fetchall()
+
+
+def update_knowledge_base_entry(
+    entry_id: int,
+    title: str,
+    content: str,
+) -> dict | None:
+    with connect() as conn:
+        return conn.execute(
+            """
+            UPDATE knowledge_base
+            SET title = %s,
+                content = %s,
+                updated_at = now()
+            WHERE id = %s
+            RETURNING id, section, title, content, updated_at
+            """,
+            (title, content, entry_id),
+        ).fetchone()
