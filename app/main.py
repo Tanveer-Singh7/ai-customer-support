@@ -62,10 +62,10 @@ def get_events(_:str = Depends(authenticate)):
 def get_events(_:str = Depends(authenticate)):
     return list_tickets()
 
-@app.get("/api/tickets/{ticket_id}/message")
+@app.get("/api/tickets/{ticket_id}/messages")
 def get_ticket_messages(
-    ticket_id:int,
-    _:str = Depends(authenticate),
+    ticket_id: int,
+    _: str = Depends(authenticate),
 ):
     return list_messages(ticket_id)
 

@@ -113,10 +113,10 @@ def strip_quoted(text: str) -> str:
 
 def format_thread(thread: dict, own_address: str) -> str:
     """Render a Gmail thread as plain text, oldest message first."""
-    first = get_headers(thread["messages"][0])
+    first = get_headers(thread["messages"][0]) 
     parts = [f"Subject: {first.get('subject', '')}"]
     for message in thread["messages"]:
         sender = get_headers(message).get("from", "")
-        role = "Harbor & Pine support" if own_address.lower() in sender.lower() else "Customer"
+        role = "Northpeak Living" if own_address.lower() in sender.lower() else "Customer"
         parts.append(f"{role} ({sender}):\n{strip_quoted(get_body(message))}")
     return "\n\n".join(parts)

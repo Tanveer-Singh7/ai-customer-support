@@ -61,7 +61,7 @@ class AgentReply(StrictSchema):
     action: Literal["reply", "escalate"]
     reply: str
     reasoning: str = Field(
-        description="Brief reason for the decision, maximum between 12-15 words"
+        description="Brief reason for the decision, maximum between 12 words"
     )
     enough_information: bool
     promises_an_action: bool
