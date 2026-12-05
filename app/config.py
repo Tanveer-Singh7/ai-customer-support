@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     groq_api_key: str
     gemini_api_key: str | None = None
     poll_interval_seconds: int = 60
-    dashboard_username: str = "admin"
+    dashboard_username: str = ""
     dashboard_password: str = ""
 
 
