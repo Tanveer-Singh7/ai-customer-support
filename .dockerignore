@@ -1,0 +1,29 @@
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Git
+.git/
+.gitignore
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Development and evaluation files
+playground/
+evals/
+issues/
+
+# OS files
+.DS_Store
