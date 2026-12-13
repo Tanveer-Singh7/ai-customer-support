@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     google_client_secret: str
     google_refresh_token: str
     database_url: str
+    allowed_customer_emails: set[str]
     llm_provider: str = "groq"
     classifier_model: str = "groq:openai/gpt-oss-20b"
     # agent_model: str = "groq:openai/gpt-oss-20b"

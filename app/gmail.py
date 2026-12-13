@@ -1,6 +1,6 @@
 import base64
 from email.message import EmailMessage
-
+from email.utils import parseaddr
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
@@ -39,12 +39,32 @@ class Gmail:
         return ids
 
     def list_new_message_ids(self, max_results: int = 10) -> list[str]:
+        allowed_senders = {
+            email.strip().lower()
+            for email in settings.allowed_customer_emails
+        }
+        
+        if not allowed_senders:
+            raise ValueError("The sender isn't included in allowed email set")
+
+                
         response = self.users.messages().list(
             userId="me",
             q=f"in:inbox -label:{PROCESSED_LABEL}",
             maxResults=max_results,
         ).execute()
-        return [message["id"] for message in response.get("messages", [])]
+
+        matching_ids=[]
+        
+        for message in response.get("messages", []):
+            message_id = message["id"]
+            full_message = self.get_message(message_id)
+            sender = parseaddr(get_headers(full_message).get("from", ""))[1].strip().lower()
+
+            if sender in allowed_senders:
+                matching_ids.append(message_id)
+
+        return matching_ids
 
     def get_message(self, message_id: str) -> dict:
         return self.users.messages().get(userId="me", id=message_id, format="full").execute()
