@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Northpeak Living</title>
+  <desc id="desc">Mountain peak combined with a home, pine trees and a rising sun.</desc>
+  <path d="M326 176a64 64 0 0 1 128 0" fill="none" stroke="#D9A441" stroke-width="17" stroke-linecap="round"/>
+  <path d="M390 92v-20M331 112l-14-14M449 112l14-14" fill="none" stroke="#D9A441" stroke-width="10" stroke-linecap="round"/>
+  <path d="M42 330 174 139l72 104 45-61 132 148H42Z" fill="#DCE5EF"/>
+  <path d="m174 139 36 52-22-8-14 21-17-20-20 13 37-58Z" fill="#FFFFFF"/>
+  <path d="m78 343 154-219 153 219H78Z" fill="#17233B"/>
+  <path d="m232 124 48 69-30-13-18 22-18-23-29 13 47-68Z" fill="#FFFFFF"/>
+  <path d="m232 124 24 35-18-7-10 12-12-14-13 7 29-33Z" fill="#D9A441"/>
+  <path d="m245 276 79-65 79 65v88H245v-88Z" fill="#FFFFFF" stroke="#17233B" stroke-width="13" stroke-linejoin="round"/>
+  <path d="m228 280 96-79 96 79" fill="none" stroke="#D9A441" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309 364v-61a15 15 0 0 1 30 0v61" fill="#DCE5EF" stroke="#17233B" stroke-width="10"/>
+  <g fill="#315B52">
+    <path d="m75 354 31-59 31 59h-19l25 43H69l25-43H75Z"/>
+    <path d="m386 357 27-51 27 51h-16l22 39h-65l22-39h-17Z"/>
+  </g>
+  <g fill="#D9A441">
+    <path d="m105 278 8 15h-16l8-15Z"/>
+    <path d="m413 286 7 13h-14l7-13Z"/>
+  </g>
+  <path d="M48 402h416" stroke="#17233B" stroke-width="12" stroke-linecap="round"/>
+</svg>
