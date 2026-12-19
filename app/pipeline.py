@@ -90,16 +90,20 @@ def handle_message(gmail: Gmail, message_id: str) -> None:
 
     except Exception as error:
         try:
-            db.fail_event(event["id"], str(error))
+            db.fail_event(
+                event["id"], 
+                f"Processing failed: {type(error).__name__}",
+            )
         except Exception:
             logger.exception(
                 "Could not mark event %s as failed",
                 event["id"],
             )
 
-        logger.exception(
-            "Failed to process message %s",
-            message_id,
+        logger.error(
+            "Message processing failed. Event ID: %s. Error type: %s",
+            event["id"],
+            type(error).__name__
         )
 
         if event["attempts"] >= MAX_ATTEMPTS:

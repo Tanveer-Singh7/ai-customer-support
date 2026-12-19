@@ -27,9 +27,11 @@ def poll_once() -> int:
     for message_id in message_ids:
         try:
             handle_message(gmail, message_id)
-        except Exception:
+        except Exception as error:
             # One bad email must not stop the loop.
-            logger.exception("Failed to process %s", message_id)
+            logger.error("Message processing failed. Error type: %s",
+                type(error).__name__
+            )
     return len(message_ids)
 
 

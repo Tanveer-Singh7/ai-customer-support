@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     google_refresh_token: str
     database_url: str
     allowed_customer_emails: set[str]
+    frontend_origin: str | None = None
     llm_provider: str = "groq"
     classifier_model: str = "groq:openai/gpt-oss-20b"
     # agent_model: str = "groq:openai/gpt-oss-20b"
@@ -18,6 +19,8 @@ class Settings(BaseSettings):
     groq_api_key: str
     gemini_api_key: str | None = None
     poll_interval_seconds: int = 60
+    supabase_url: str
+    admin_user_id: str
     dashboard_username: str = ""
     dashboard_password: str = ""
 

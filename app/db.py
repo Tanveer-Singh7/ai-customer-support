@@ -17,7 +17,35 @@ def connect() -> psycopg.Connection:
         row_factory=dict_row,
     )
 
+def get_app_setting(key: str, default=None):
+    with connect() as conn:
+        row = conn.execute(
+            """
+            SELECT value
+            FROM app_settings
+            WHERE key = %s
+            """,
+            (key,),
+        ).fetchone()
 
+        return row["value" if row else default]
+
+def set_app_setting(key: str, value):
+    with connect() as conn:
+        row = conn.execute(
+            """
+            INSERT INTO app_settings(key, value)
+            VALUES (%s, %s)
+            ON CONFLICT (key)
+            DO UPDATE SET
+                VALUE = EXCLUDED.value,
+                updated_at = now()
+            RETURNING value
+            """,
+            (key, Jsonb(value)),
+        ).fetchone()
+
+        return row["value"]
 
 def start_event(
     gmail_message_id: str,
@@ -240,8 +268,7 @@ def list_events(limit: int = 100) -> list[dict]:
     with connect() as conn:
         return conn.execute(
             """
-            SELECT id, gmail_message_id, status, attempts,
-                   error, result, created_at, processed_at
+            SELECT id, status, attempts, created_at, processed_at
             FROM events
             ORDER BY created_at DESC
             LIMIT %s
@@ -254,7 +281,7 @@ def list_tickets(limit: int = 100) -> list[dict]:
     with connect() as conn:
         return conn.execute(
             """
-            SELECT id, gmail_thread_id, customer_email, subject,
+            SELECT id, customer_email, subject,
                    category, status, proposed_action,
                    created_at, updated_at
             FROM tickets
@@ -269,7 +296,7 @@ def list_messages(ticket_id: int) -> list[dict]:
     with connect() as conn:
         return conn.execute(
             """
-            SELECT id, ticket_id, gmail_message_id, direction,
+            SELECT id, ticket_id, direction,
                    from_address, body, created_at
             FROM messages
             WHERE ticket_id = %s
