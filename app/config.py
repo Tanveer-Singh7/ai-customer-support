@@ -12,13 +12,13 @@ class Settings(BaseSettings):
     database_url: str
     allowed_customer_emails: set[str]
     frontend_origin: str | None = None
-    llm_provider: str = "groq"
-    classifier_model: str = "groq:openai/gpt-oss-20b"
+    llm_provider: str
+    classifier_model: str 
     # agent_model: str = "groq:openai/gpt-oss-20b"
-    agent_model: str = "groq:openai/gpt-oss-120b"
+    agent_model: str 
     groq_api_key: str
     gemini_api_key: str | None = None
-    poll_interval_seconds: int = 60
+    poll_interval_seconds: int
     supabase_url: str
     admin_user_id: str
     dashboard_username: str = ""
