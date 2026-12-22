@@ -1,5 +1,7 @@
 import { supabase } from '../lib/supabase'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || ``
+
 export async function login(email, password) {
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
@@ -24,7 +26,7 @@ export async function apiRequest(endpoint, options = {}) {
     throw new Error('Please log in again.')
   }
 
-  const response = await fetch(endpoint, {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
     headers: {
       ...options.headers,
